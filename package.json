@@ -1,0 +1,20 @@
+{
+  "name": "zityhub-hunter",
+  "version": "0.0.0",
+  "description": "Desk booking bot for ZityHub: books your desk the moment a day opens and watches for desks freed up during the day",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "zityhub-hunter": "bin/zityhub-hunter.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "session": "node scripts/session.mjs --env-file .env",
+    "check": "node --env-file=.env bin/zityhub-hunter.js check",
+    "watch": "node --env-file=.env bin/zityhub-hunter.js watch",
+    "snipe": "node --env-file=.env bin/zityhub-hunter.js snipe"
+  },
+  "optionalDependencies": {
+    "playwright-core": "1.65.2"
+  },
+  "keywords": ["zityhub", "desk-booking", "hot-desking", "office", "bot", "automation"]
+}
