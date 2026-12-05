@@ -1,3 +1,5 @@
+# Template: copy to .github/workflows/hunt.yml in your own private copy to run the bot on a schedule.
+# Needs the ZITYHUB_COOKIE secret and the ZH_PERSON_ID, ZH_HUB_ID and ZH_SPACE_ID variables (see README).
 name: Hunt
 
 on:

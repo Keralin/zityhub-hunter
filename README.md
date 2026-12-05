@@ -4,13 +4,13 @@
 
 # zityhub-hunter
 
-Desk booking bot for [ZityHub](https://zityhub.com). It books your desk the moment a new day opens for booking, and it can keep watching a full day until someone frees a desk.
+Desk booking bot for [ZityHub](https://zityhub.com) that you run on your own machine. It books your desk the moment a new day opens for booking, and it can keep watching a full day until someone frees a desk.
 
 Unofficial. Not affiliated with ZityHub. It talks to the same API the ZityHub web app uses, which is not public and can change without notice.
 
 ## What it does
 
-- **snipe**: waits for midnight, then books the day that just entered the booking window. Meant to run every weeknight, for example from GitHub Actions.
+- **snipe**: waits for midnight, then books the day that just entered the booking window.
 - **watch**: retries one day every few minutes until it gets a desk. Useful for full days: bookings without check-in are cancelled automatically (`checkinAutoCancelTimeLimit` in the space config, 180 minutes in the space we use), so desks free up during the morning.
 - **check**: verifies the session and shows free desks without booking anything.
 
@@ -68,16 +68,9 @@ npm run -s snipe                                   # wait for midnight, book the
 
 On macOS you get a notification when it books. Keep the machine awake while it waits: `caffeinate -i npm run -s watch -- --date ...`.
 
-## GitHub Actions
+## Running it unattended (optional)
 
-`.github/workflows/hunt.yml` runs `snipe` every Sunday to Thursday night, plus manual runs of any command from the Actions tab.
-
-1. Push the repo to your account (keep it private: the logs show your booking times).
-2. Store the session: `npm run session -- --gh-secret` sets the `ZITYHUB_COOKIE` secret and the `ZITYHUB_COOKIE_EXPIRES` variable with `gh`.
-3. Add the repository variables `ZH_PERSON_ID`, `ZH_HUB_ID`, `ZH_SPACE_ID` (and any optional one) under Settings > Secrets and variables > Actions > Variables.
-4. Try it from Actions > Hunt > Run workflow with `check`.
-
-A green run means you hold a booking for that day. A red run means it could not book, the session expired, or the configuration is wrong. GitHub emails you on failed scheduled runs. Five days before the session expires the run shows a warning.
+The bot is meant to be run by hand on your machine. If you want it to run on a schedule without your laptop, [`examples/github-actions/hunt.yml`](examples/github-actions/hunt.yml) is a starting point for GitHub Actions: copy it to `.github/workflows/` in your own private copy of the repo, store the session with `npm run session -- --gh-secret`, and add `ZH_PERSON_ID`, `ZH_HUB_ID` and `ZH_SPACE_ID` as repository variables. It runs `snipe` Sunday to Thursday night. Keep that copy private, since the logs show when you book.
 
 ## Configuration
 
