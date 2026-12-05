@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="zityhub-hunter logo" width="140">
+</p>
+
 # zityhub-hunter
 
 Desk booking bot for [ZityHub](https://zityhub.com). It books your desk the moment a new day opens for booking, and it can keep watching a full day until someone frees a desk.
