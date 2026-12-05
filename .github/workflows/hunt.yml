@@ -1,0 +1,62 @@
+name: Hunt
+
+on:
+  schedule:
+    # Sunday to Thursday, about 15 minutes before midnight in Madrid, so the job is up when the
+    # new day opens. GitHub cron runs in UTC and can start late, hence one entry per DST offset
+    # and the odd minute. The entry that is an hour early exits without doing anything.
+    - cron: '47 21 * * 0-4'
+    - cron: '47 22 * * 0-4'
+  workflow_dispatch:
+    inputs:
+      command:
+        description: 'check = no booking, snipe = book the day that opens, watch = retry a day until a desk frees up'
+        type: choice
+        options: [check, snipe, watch]
+        default: check
+      date:
+        description: 'YYYY-MM-DD (required for watch, optional otherwise)'
+        type: string
+        required: false
+      every:
+        description: 'watch: minutes between attempts'
+        type: string
+        default: '5'
+
+concurrency:
+  group: hunt
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      ZITYHUB_COOKIE: ${{ secrets.ZITYHUB_COOKIE }}
+      ZITYHUB_COOKIE_EXPIRES: ${{ vars.ZITYHUB_COOKIE_EXPIRES }}
+      ZH_PERSON_ID: ${{ vars.ZH_PERSON_ID }}
+      ZH_HUB_ID: ${{ vars.ZH_HUB_ID }}
+      ZH_SPACE_ID: ${{ vars.ZH_SPACE_ID }}
+      ZH_START: ${{ vars.ZH_START }}
+      ZH_END: ${{ vars.ZH_END }}
+      ZH_TZ: ${{ vars.ZH_TZ }}
+      ZH_ADVANCE_BUSINESS_DAYS: ${{ vars.ZH_ADVANCE_BUSINESS_DAYS }}
+      ZH_HOLIDAYS: ${{ vars.ZH_HOLIDAYS }}
+      COMMAND: ${{ inputs.command || 'snipe' }}
+      DATE: ${{ inputs.date }}
+      EVERY: ${{ inputs.every || '5' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - name: Run
+        run: |
+          args=("$COMMAND")
+          [ -n "$DATE" ] && args+=(--date "$DATE")
+          [ "$COMMAND" = watch ] && args+=(--every "$EVERY")
+          [ "${{ github.event_name }}" = schedule ] && args+=(--only-at-midnight)
+          node bin/zityhub-hunter.js "${args[@]}"
