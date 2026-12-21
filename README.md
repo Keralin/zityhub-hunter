@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="zityhub-hunter logo" width="140">
+  <img src="assets/banner.jpg" alt="zityhub-hunter: desk booking bot for ZityHub" width="100%">
 </p>
 
 # zityhub-hunter
