@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readConfig } from '../src/config.js';
 import { createClient, SessionError } from '../src/zityhub.js';
 import { attempt, spaceAdvanceDays } from '../src/hunter.js';
@@ -49,6 +50,8 @@ async function main() {
   if (opt.help || !['check', 'watch', 'snipe'].includes(command)) { console.log(USAGE); return opt.help ? 0 : 2; }
   if (opt.date && !/^\d{4}-\d{2}-\d{2}$/.test(opt.date)) throw new Error(`--date must be YYYY-MM-DD, got '${opt.date}'`);
 
+  // The linked `zityhub` command runs without --env-file; variables already set still win.
+  if (existsSync('.env')) process.loadEnvFile('.env');
   const cfg = readConfig();
   if (cfg.cookieExpires && cfg.cookieExpires - Date.now() < 5 * 86_400_000) {
     notify(`the ZityHub session expires on ${cfg.cookieExpires.toISOString()}: refresh ZITYHUB_COOKIE`, 'warning');

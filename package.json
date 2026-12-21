@@ -1,11 +1,36 @@
 {
   "name": "zityhub-hunter",
   "version": "1.0.0",
-  "description": "Desk booking bot for ZityHub: books your desk the moment a day opens and watches for desks freed up during the day",
-  "type": "module",
+  "description": "ZityHub CLI and desk booking bot: books your desk the moment a day opens and watches for desks freed up during the day",
+  "keywords": [
+    "zityhub",
+    "zityhub-cli",
+    "zityhub-bot",
+    "cli",
+    "desk-booking",
+    "desk-reservation",
+    "hot-desking",
+    "hot-desk",
+    "booking-bot",
+    "office",
+    "hybrid-work",
+    "bot",
+    "automation"
+  ],
+  "homepage": "https://github.com/Keralin/zityhub-hunter#readme",
+  "bugs": {
+    "url": "https://github.com/Keralin/zityhub-hunter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Keralin/zityhub-hunter.git"
+  },
   "license": "MIT",
+  "author": "Francisco Barón",
+  "type": "module",
   "bin": {
-    "zityhub-hunter": "bin/zityhub-hunter.js"
+    "zityhub-hunter": "bin/zityhub-hunter.js",
+    "zityhub": "bin/zityhub-hunter.js"
   },
   "engines": {
     "node": ">=22"
@@ -19,13 +44,5 @@
   },
   "optionalDependencies": {
     "playwright-core": "1.65.2"
-  },
-  "keywords": [
-    "zityhub",
-    "desk-booking",
-    "hot-desking",
-    "office",
-    "bot",
-    "automation"
-  ]
+  }
 }
