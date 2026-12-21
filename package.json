@@ -1,6 +1,6 @@
 {
   "name": "zityhub-hunter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ZityHub CLI and desk booking bot: books your desk the moment a day opens and watches for desks freed up during the day",
   "keywords": [
     "zityhub",
