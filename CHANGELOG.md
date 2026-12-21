@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Keralin/zityhub-hunter/compare/v1.0.0...v1.1.0) (2026-12-21)
+
+
+### Features
+
+* add zityhub command and load .env automatically ([#3](https://github.com/Keralin/zityhub-hunter/issues/3)) ([900f568](https://github.com/Keralin/zityhub-hunter/commit/900f568360f30245508eb6202d975ca974e32d65))
+
 ## 1.0.0 (2026-12-21)
 
 
